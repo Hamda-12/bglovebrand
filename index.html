@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GloveVision | Industrial Safety Intelligence</title>
+
+  <!-- Google Fonts: Poppins and Lato -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#24374E',
+            softWhite: '#F7F9FA',
+            mint: '#E1F3E8',
+            accentGreen: '#2BAE76',
+            accentGreenHover: '#249565',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            lato: ['Lato', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F9FA;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    /* 1. Video Container - Base Layer */
+    .video-background-system {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: -10;
+      overflow: hidden;
+      background: #000;
+    }
+
+    /* 2. The Video Layer - Set as a non-interactive animation */
+    .hero-bg-video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vw; 
+      height: 56.25vw; /* 16:9 ratio */
+      min-height: 100vh;
+      min-width: 177.77vh;
+      /* Scale 1.15 used only to ensure edges are clean and UI is pushed slightly */
+      transform: translate(-50%, -50%) scale(1.15);
+      pointer-events: none; /* Rule #2: Not clickable */
+      border: none;
+      filter: brightness(0.9) contrast(1.05);
+    }
+
+    /* 3. The Interaction Shield & Overlay - Rule #4 & #5
+       This layer sits ABOVE the video but BELOW the content.
+       It prevents any mouse interaction from reaching the iframe.
+    */
+    .visual-overlay {
+      position: absolute;
+      inset: 0;
+      /* Rule #4: Gradient as requested */
+      background: linear-gradient(
+        rgba(36, 55, 78, 0.75), 
+        rgba(36, 55, 78, 0.55)
+      );
+      z-index: 1; /* Sits above video-background-system */
+      pointer-events: auto; /* Catch all clicks here so they never hit the video */
+    }
+
+    /* Technical grid pattern to enhance the 'Research/Analytical' feel */
+    .tech-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 30px 30px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* 4. Hero Content - Rule #5: Visual Focus */
+    .content-layer {
+      position: relative;
+      z-index: 10; /* Ensures text is always on top of all background layers */
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-headline {
+      font-size: 68px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-headline { font-size: 48px; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-headline { font-size: 36px; }
+    }
+
+    .subheadline {
+      font-size: 20px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* 5. Buttons */
+    .btn-primary {
+      background-color: #2BAE76;
+      color: #FFFFFF;
+      padding: 16px 28px;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #249565;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #FFFFFF;
+      padding: 16px 28px;
+      border-radius: 8px;
+      border: 2px solid #FFFFFF;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="font-lato">
+
+  <section class="relative h-screen w-full overflow-hidden">
+
+    <!-- Background Layer (Video) -->
+    <div class="video-background-system">
+      <!-- 
+        Rule #1 & #7: Autoplay, Muted, Loop via URL params.
+        Rule #2: Pointer-events none on CSS.
+      -->
+      <iframe 
+        src="https://hamdaglovebrand.dotcompal.co/video/embed/3jrw398frx?autoplay=1&mute=1&loop=1&controls=0&modestbranding=1&showinfo=0&rel=0&iv_load_policy=3" 
+        frameborder="0" 
+        allow="autoplay; fullscreen" 
+        class="hero-bg-video">
+      </iframe>
+    </div>
+
+    <!-- Rule #4: The Visual Overlay Shield -->
+    <div class="visual-overlay"></div>
+    
+    <!-- Design Layer: Tech Grid -->
+    <div class="tech-grid"></div>
+
+    <!-- Rule #5: Hero Content (Main Focus) -->
+    <main class="content-layer px-6">
+      <div class="max-w-[900px] w-full flex flex-col items-center text-center">
+        
+        <h1 class="font-poppins font-bold text-white hero-headline mb-6">
+          Transform Glove Decisions Using This Intelligence-Driven Strategy Platform
+        </h1>
+
+        <p class="font-lato subheadline max-w-[720px] mb-9">
+          Traditional glove selection is outdated. Our hub integrates diagnostic tools to measure impact, implementation templates to manage your cycle, and independent research—bringing total transparency to every glove choice.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-5">
+          <button class="btn-primary font-poppins font-medium w-full sm:w-auto text-center">
+            Access Templates
+          </button>
+          <button class="btn-secondary font-poppins font-medium w-full sm:w-auto text-center">
+            Explore Tools
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Visual Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center opacity-40 animate-bounce z-20">
+      <div class="w-px h-12 bg-white mb-2"></div>
+    </div>
+
+  </section>
+
+</body>
+</html>
